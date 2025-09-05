@@ -1,12 +1,13 @@
 package com.example.mapper;
 
-import org.mapstruct.MapperConfig;
-import org.mapstruct.Mapping;
-import org.mapstruct.MappingInheritanceStrategy;
+import org.mapstruct.Condition;
+import org.mapstruct.TargetPropertyName;
 
-@MapperConfig(mappingInheritanceStrategy = MappingInheritanceStrategy.AUTO_INHERIT_FROM_CONFIG)
-public interface IgnoreIdMapperConfig {
+public class IgnoreIdMapperConfig {
 
-    @Mapping(target = "id", ignore = true)
-    Object fromDTO(Object dto);
+    @Condition
+    @SuppressWarnings("unused")
+    public boolean isTargetFieldNotId(Long value, @TargetPropertyName String targetFieldName) {
+        return !"id".equals(targetFieldName);
+    }
 }

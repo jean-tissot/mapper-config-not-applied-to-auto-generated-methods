@@ -8,7 +8,7 @@ import org.mapstruct.Mapper;
 
 import java.util.List;
 
-@Mapper(config = IgnoreIdMapperConfig.class)
+@Mapper(uses = IgnoreIdMapperConfig.class)
 public interface DTOMapper {
 
     House fromDTO(HouseDTO house);

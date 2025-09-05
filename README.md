@@ -11,3 +11,8 @@ The method `fromDTO` defined in the mapper successfully ignores the id field, bu
 is not ignored when mapping a `List<PersonDTO>` or when mapping the owner of the `House`
 
 See [DTOConversionTest](src/test/java/com/example/DTOConversionTest.java) to reproduce the bug.
+
+## Alternative
+
+It is possible to use a @Condition annotation to ignore a target field base on its name, in all the objects and sub objects.
+See [IgnoredIdMapperConfig](src/main/java/com/example/mapper/IgnoreIdMapperConfig.java)
